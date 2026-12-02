@@ -1,7 +1,9 @@
-
-name: Build MouseMobile
+name: Build MouseMobile Stage 2
 on:
   push:
+    paths:
+      - 'MouseMobile-stage2-control-panel-source-fixed(3).zip'
+      - '.github/workflows/build.yml'
   workflow_dispatch:
 
 jobs:
@@ -9,8 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract project archive
-        run: unzip -q MouseMobile-native-kop.zip
+      - name: Extract Stage 2 source
+        run: unzip -q 'MouseMobile-stage2-control-panel-source-fixed(3).zip' -d .
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -21,18 +23,18 @@ jobs:
       - name: Build APK
         working-directory: MouseMobile
         run: gradle assembleDebug --no-daemon
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: MouseMobile-apk
+          name: MouseMobile-Stage2-APK
           path: MouseMobile/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
 
   windows-server:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract project archive
-        run: Expand-Archive -Path MouseMobile-native-kop.zip -DestinationPath . -Force
+      - name: Extract Stage 2 source
+        run: Expand-Archive -Path 'MouseMobile-stage2-control-panel-source-fixed(3).zip' -DestinationPath . -Force
         shell: pwsh
       - uses: actions/setup-dotnet@v4
         with:
@@ -44,5 +46,6 @@ jobs:
         shell: pwsh
       - uses: actions/upload-artifact@v4
         with:
-          name: MouseMobile-Windows-Server
+          name: MouseMobile-Stage2-Windows-Server
           path: MouseMobile-Windows-Server.zip
+          if-no-files-found: error
