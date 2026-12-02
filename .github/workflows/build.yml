@@ -3,7 +3,6 @@ on:
   push:
     paths:
       - 'MouseMobile-stage2-control-panel-source-fixed(3).zip'
-      - '.github/workflows/build.yml'
   workflow_dispatch:
 
 jobs:
